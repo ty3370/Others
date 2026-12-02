@@ -442,7 +442,6 @@ def generate_reply(system_prompt: str, history: list) -> str:
 def render_game_tab(
     game_key: str,
     title: str,
-    subtitle: str,
     guide_text: str,
     system_prompt: str,
 ):
@@ -453,7 +452,6 @@ def render_game_tab(
     col1, col2 = st.columns([4, 1])
     with col1:
         st.subheader(title)
-        st.caption(subtitle)
     with col2:
         if st.button("🔄 초기화", key=f"reset_{game_key}", use_container_width=True):
             st.session_state[state_key] = []
