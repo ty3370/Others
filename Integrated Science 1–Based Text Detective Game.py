@@ -444,7 +444,6 @@ def render_game_tab(
     title: str,
     subtitle: str,
     guide_text: str,
-    quick_buttons: list,
     system_prompt: str,
 ):
     state_key = f"messages_{game_key}"
@@ -462,22 +461,11 @@ def render_game_tab(
 
     st.info(guide_text)
 
-    # 빠른 시작 / 예시 명령어 버튼
-    if quick_buttons:
-        cols = st.columns(len(quick_buttons))
-        for idx, btn_label in enumerate(quick_buttons):
-            if cols[idx].button(btn_label, key=f"qbtn_{game_key}_{idx}", use_container_width=True):
-                st.session_state[state_key].append({"role": "user", "content": btn_label})
-                with st.spinner("응답 생성 중..."):
-                    reply = generate_reply(system_prompt, st.session_state[state_key])
-                st.session_state[state_key].append({"role": "assistant", "content": reply})
-                st.rerun()
-
     # 대화 내역 출력
     chat_container = st.container(height=450)
     with chat_container:
         if not st.session_state[state_key]:
-            st.markdown("👇 아래 입력창에 메시지를 입력하거나 상단 버튼을 눌러 게임을 시작해 보세요.")
+            st.markdown("👇 아래 입력창에 메시지를 입력하여 게임을 시작해 보세요.")
         for msg in st.session_state[state_key]:
             with st.chat_message(msg["role"]):
                 st.markdown(msg["content"])
@@ -508,31 +496,27 @@ def render_game_tab(
 # ==============================================================================
 
 st.title("🔬 통합과학1 기반 텍스트 추리 게임")
-st.markdown("고등학교 1학년 통합과학1 수업에서 학생들이 직접 설계한 **시스템 프롬프트 기반 텍스트 추리 게임** 3종입니다. 각 탭은 완전히 독립적으로 작동합니다.")
+st.markdown("고등학교 1학년 통합과학1 수업에서 학생들이 직접 설계한 **시스템 프롬프트 기반 텍스트 추리 게임** 3종입니다.")
 
 tab1, tab2, tab3 = st.tabs([
-    "1️⃣ 반도체 불량 분석 (학생 H)",
-    "2️⃣ 교통사고 물리 수사 (학생 I)",
-    "3️⃣ 온실 독살과 효소 (학생 F)",
+    "1️⃣ 반도체 불량 사건 수사",
+    "2️⃣ 교통사고 수사",
+    "3️⃣ 온실 독살 사건 수사",
 ])
 
 with tab1:
     render_game_tab(
         game_key="student_h",
-        title="반도체 다이오드 생산라인 불량 원인 규명",
-        subtitle="영역: 물질과 규칙성·신소재 (PN접합, 공핍층, 누설전류, 반도체 공정)",
-        guide_text="💡 시작하려면 '상황 설명해줘' 또는 '조사 시작'을 입력해 보세요. 제한 시간(5시간) 내에 6가지 분석 장비·면담을 활용해 원인을 추리해야 합니다.",
-        quick_buttons=["상황 설명해줘", "1번 I-V 측정", "5번 SEM 분석", "추리시작"],
+        title="반도체 다이오드 생산라인 불량 원인 수사",
+        guide_text="💡 시작하려면 '상황 설명해줘' 또는 '조사 시작'을 입력해 보세요. 6가지 분석 장비·면담을 활용해 원인을 추리해야 합니다.",
         system_prompt=PROMPT_H,
     )
 
 with tab2:
     render_game_tab(
         game_key="student_i",
-        title="교통사고 과학수사관 시뮬레이션",
-        subtitle="영역: 역학 시스템 (평균속도, 등가속도 운동, 운동량과 충격량)",
+        title="교통사고 사건 수사",
         guide_text="💡 '사건 시작'을 입력하면 매번 새로운 물리 계산 추리 사건이 생성됩니다. 막힐 때는 '힌트'를, 풀이를 확인하려면 '정답 공개'를 입력하세요.",
-        quick_buttons=["사건 시작", "힌트", "CCTV 확대", "정답 공개"],
         system_prompt=PROMPT_I,
     )
 
@@ -540,8 +524,6 @@ with tab3:
     render_game_tab(
         game_key="student_f",
         title="온실 희귀식물 독살 및 증거 인멸 사건",
-        subtitle="영역: 생명 시스템 (효소의 기질 특이성, 단백질 변성 및 분해)",
         guide_text="💡 사건 현장을 확인하거나 용의자 A, B, C를 각각 지목해 심문해 보세요. (예: '현장 상태 알려줘', '학생 A에게 질문할게')",
-        quick_buttons=["사건 현장 조사", "학생 A 면담", "학생 B 면담", "학생 C 면담"],
         system_prompt=PROMPT_F,
     )
