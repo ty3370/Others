@@ -499,7 +499,7 @@ st.markdown("고등학교 1학년 통합과학1 수업에서 학생들이 직접
 tab1, tab2, tab3 = st.tabs([
     "1️⃣ 반도체 불량 사건 수사",
     "2️⃣ 교통사고 수사",
-    "3️⃣ 온실 독살 사건 수사",
+    "3️⃣ 희귀식물 폐사 사건 수사",
 ])
 
 with tab1:
@@ -521,7 +521,7 @@ with tab2:
 with tab3:
     render_game_tab(
         game_key="student_f",
-        title="온실 희귀식물 독살 및 증거 인멸 사건",
+        title="온실 희귀식물 폐사 및 증거 인멸 사건",
         guide_text="💡 사건 현장을 확인하거나 용의자 A, B, C를 각각 지목해 심문해 보세요. (예: '현장 상태 알려줘', '학생 A에게 질문할게')",
         system_prompt=PROMPT_F,
     )
